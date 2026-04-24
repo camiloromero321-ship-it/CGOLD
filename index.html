@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGOLD | Ecosistema Global de Oro Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Tipografía de Lujo: Cinzel para títulos, Montserrat para legibilidad -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #C5A059;
+            --gold-soft: #E5D1B2;
+            --gold-dark: #8C6D31;
+            --bg-light: #F9F7F2; 
+            --text-main: #1C1C1C;
+            --card-bg: #FFFFFF;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .serif-title { font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .luxury-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .glass-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(140, 109, 49, 0.08);
+        }
+
+        .roadmap-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold-soft), var(--gold-soft), transparent);
+        }
+
+        .roadmap-dot {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            border: 2px solid white;
+            z-index: 10;
+        }
+
+        .btn-luxury {
+            background: var(--text-main);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-luxury:hover {
+            background: var(--gold-primary);
+            color: white;
+            letter-spacing: 0.1em;
+        }
+
+        .intro-image-container {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        table { border-collapse: separate; border-spacing: 0 8px; }
+        th { font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.15em; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+        td { padding: 1.5rem 1rem; background: white; }
+        tr td:first-child { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+        tr td:last-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+        
+        .roadmap-phase-num {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            letter-spacing: 0.2em;
+        }
+
+        .badge-mine {
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--gold-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .gloria-section {
+            background: linear-gradient(rgba(25, 23, 20, 0.98), rgba(25, 23, 20, 0.98)), url('https://images.unsplash.com/photo-1589118949245-7d38baf380d6?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            color: white;
+            border-top: 2px solid var(--gold-primary);
+        }
+
+        .gloria-seal {
+            border: 1px solid var(--gold-primary);
+            padding: 2.5rem;
+            display: inline-block;
+            border-radius: 50%;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 50px rgba(197, 160, 89, 0.1);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header / Nav -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-bold gold-gradient-text serif-title">CGOLD</span>
+            </div>
+            <div class="hidden lg:flex gap-10 text-[10px] uppercase tracking-[0.2em] font-semibold text-gray-500">
+                <a href="#problem" class="hover:text-gold-primary transition-colors" data-es="El Problema" data-en="Problem">El Problema</a>
+                <a href="#solution" class="hover:text-gold-primary transition-colors" data-es="Solución" data-en="Solution">Solución</a>
+                <a href="#market" class="hover:text-gold-primary transition-colors" data-es="Mercado" data-en="Market">Mercado</a>
+                <a href="#roadmap" class="hover:text-gold-primary transition-colors" data-es="Hoja de Ruta" data-en="Roadmap">Hoja de Ruta</a>
+                <a href="#gloria" class="hover:text-gold-primary transition-colors" data-es="Gloria Token" data-en="Gloria Token">Gloria Token</a>
+                <a href="#team" class="hover:text-gold-primary transition-colors" data-es="Equipo" data-en="Team">Equipo</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button id="langToggle" class="text-[10px] font-bold text-gray-400 hover:text-gold-primary transition-colors">EN / ES</button>
+                <button class="btn-luxury text-[10px] font-bold px-8 py-3 rounded-none uppercase tracking-widest" data-es="Acceso Institucional" data-en="Institutional Access">Acceso Institucional</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0 intro-image-container">
+            <img src="https://cloudfront-us-east-1.images.arcpublishing.com/semana/HOGFGMRP6FAEJJ553GHUNZE6UU.jpg" 
+                 alt="CGOLD Vault" 
+                 class="w-full h-full object-cover opacity-15 grayscale contrast-125">
+        </div>
+        
+        <div class="max-w-5xl mx-auto text-center px-6 relative z-10">
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <span class="badge-mine" data-es="2 Minas Actuales + 13 Proyectadas" data-en="2 Current Mines + 13 Projected">2 Minas Actuales + 13 Proyectadas</span>
+                <span class="badge-mine" data-es="15 Unidades Mineras Totales" data-en="15 Total Mining Units">15 Unidades Mineras Totales</span>
+                <span class="badge-mine" data-es="Único con Titularidad Directa" data-en="Unique with Direct Titles">Único con Titularidad Directa</span>
+            </div>
+            <h1 class="text-5xl md:text-8xl font-normal mb-10 serif-title leading-tight text-gray-900">
+                <span data-es="Protección" data-en="Sovereign">Protección</span> <br>
+                <span class="gold-gradient-text italic" data-es="Inalterable" data-en="Wealth">Inalterable</span>
+            </h1>
+            <p class="text-lg text-gray-500 mb-12 max-w-2xl mx-auto font-light leading-relaxed" data-es="El único ecosistema que integra la propiedad directa de 15 minas de oro con la tecnología blockchain. Respaldo físico real desde el origen de extracción bajo el sello CGOLD." data-en="The only ecosystem integrating direct ownership of 15 gold mines with blockchain technology. Real physical backing from the extraction source under the CGOLD seal.">
+                El único ecosistema que integra la propiedad directa de 15 minas de oro con la tecnología blockchain. Respaldo físico real desde el origen de extracción bajo el sello CGOLD.
+            </p>
+            
+            <div class="flex justify-center gap-16 border-t border-gray-100 pt-12">
+                <div class="text-center">
+                    <span class="block text-2xl serif-title">15</span>
+                    <span class="text-[9px] text-gray-400 uppercase tracking-widest font-bold" data-es="Minas Propias" data-en="Owned Mines">Minas Propias</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-2xl serif-title">10Y</span>
+                    <span class="text-[9px] text-gray-400 uppercase tracking-widest font-bold" data-es="Producción" data-en="Production">Producción</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-2xl serif-title">100%</span>
+                    <span class="text-[9px] text-gray-400 uppercase tracking-widest font-bold">Audit Deloitte</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Context -->
+    <section id="problem" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+            <div>
+                <h2 class="text-4xl font-normal mb-8 serif-title text-gray-900" data-es="Control Vertical del Origen" data-en="Vertical Source Control">Control Vertical del Origen</h2>
+                <p class="text-gray-500 leading-relaxed mb-8 text-lg font-light" data-es="Mientras los tokens tradicionales dependen de custodios externos, CGOLD rompe este esquema siendo titular minero directo. Controlamos la cadena de valor completa para eliminar el riesgo de contraparte." data-en="While traditional tokens rely on external custodians, CGOLD breaks this scheme by being a direct mining title holder. We control the complete value chain to eliminate counterparty risk.">
+                    Mientras los tokens tradicionales dependen de custodios externos, CGOLD rompe este esquema siendo titular minero directo. Controlamos la cadena de valor completa para eliminar el riesgo de contraparte.
+                </p>
+                <div class="p-10 bg-gray-50 border-l-2 border-gold-primary luxury-shadow">
+                    <h3 class="text-xs font-bold tracking-[0.2em] uppercase text-gold-primary mb-4" data-es="Oportunidad Colombia" data-en="Colombia Opportunity">Oportunidad Colombia</h3>
+                    <p class="text-sm text-gray-600 leading-loose" data-es="Colombia es el centro logístico y productivo de CGOLD. Con 2 minas operativas y 13 adicionales en proceso de adquisición, ofrecemos una infraestructura soberana de resguardo patrimonial inigualable." data-en="Colombia is the logistical and productive hub for CGOLD. With 2 operational mines and 13 more in the acquisition process, we offer an unparalleled sovereign wealth protection infrastructure.">
+                        Colombia es el centro logístico y productivo de CGOLD. Con 2 minas operativas y 13 adicionales en proceso de adquisición, ofrecemos una infraestructura soberana de resguardo patrimonial inigualable.
+                    </p>
+                </div>
+            </div>
+            <div id="solution" class="grid gap-6">
+                <div class="glass-card p-10 luxury-shadow">
+                    <i class="fa-solid fa-gem text-gold-primary text-2xl mb-6"></i>
+                    <h4 class="serif-title text-xl mb-4" data-es="Respaldo Directo" data-en="Direct Backing">Respaldo Directo</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-es="CGOLD Stable: Paridad 1:1 con el oro LBMA. Respaldo físico real auditado desde el origen de la extracción." data-en="CGOLD Stable: 1:1 parity with LBMA gold. Real physical backing audited from the source of extraction.">CGOLD Stable: Paridad 1:1 con el oro LBMA. Respaldo físico real auditado desde el origen de la extracción.</p>
+                </div>
+                <div class="glass-card p-10 luxury-shadow">
+                    <i class="fa-solid fa-microchip text-gold-primary text-2xl mb-6"></i>
+                    <h4 class="serif-title text-xl mb-4" data-es="Verificación Inteligente" data-en="Smart Verification">Verificación Inteligente</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed" data-es="IoT en bóvedas e IA para auditoría de pureza y peso automatizada en tiempo real." data-en="IoT in vaults and AI for automated real-time purity and weight auditing.">IoT en bóvedas e IA para auditoría de pureza y peso automatizada en tiempo real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market & Competitive Analysis Section -->
+    <section id="market" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-24">
+            <span class="text-gold-primary text-[10px] font-bold tracking-widest uppercase mb-4 block" data-es="Análisis Comparativo Institucional" data-en="Institutional Competitive Analysis">Análisis Comparativo Institucional</span>
+            <h2 class="text-5xl font-normal serif-title text-gray-900" data-es="Panorama del Sector" data-en="Sector Overview">Panorama del Sector</h2>
+        </div>
+        
+        <!-- Key Metrics -->
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 mb-24 text-center">
+            <div class="p-12 glass-card">
+                <div class="text-4xl serif-title mb-4 gold-gradient-text">+78%</div>
+                <h5 class="text-[9px] uppercase tracking-widest font-bold mb-4" data-es="Precio del Oro" data-en="Gold Price">Precio del Oro</h5>
+                <p class="text-xs text-gray-500" data-es="Crecimiento sostenido de $2,667 a $4,755 (2024-2026)." data-en="Sustained growth from $2,667 to $4,755 (2024-2026).">Crecimiento sostenido de $2,667 a $4,755 (2024-2026).</p>
+            </div>
+            <div class="p-12 glass-card">
+                <div class="text-4xl serif-title mb-4 gold-gradient-text">6.2B</div>
+                <h5 class="text-[9px] uppercase tracking-widest font-bold mb-4" data-es="Market Cap Sector" data-en="Sector Market Cap">Market Cap Sector</h5>
+                <p class="text-xs text-gray-500" data-es="Capitalización total de activos de oro tokenizados." data-en="Total capitalization of tokenized gold assets.">Capitalización total de activos de oro tokenizados.</p>
+            </div>
+            <div class="p-12 glass-card">
+                <div class="text-4xl serif-title mb-4 gold-gradient-text">Tier-1</div>
+                <h5 class="text-[9px] uppercase tracking-widest font-bold mb-4" data-es="Nivel de Exchange" data-en="Exchange Grade">Nivel de Exchange</h5>
+                <p class="text-xs text-gray-500" data-es="Diseñado para listados en Binance, OKX y Kraken." data-en="Designed for listings on Binance, OKX, and Kraken.">Diseñado para listados en Binance, OKX y Kraken.</p>
+            </div>
+        </div>
+
+        <!-- Comparative Table -->
+        <div class="max-w-7xl mx-auto overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr>
+                        <th data-es="Atributo" data-en="Attribute">Atributo</th>
+                        <th data-es="Competencia (PAXG/XAUt)" data-en="Competition (PAXG/XAUt)">Competencia (PAXG/XAUt)</th>
+                        <th data-es="Ventaja CGOLD" data-en="CGOLD Advantage">Ventaja CGOLD</th>
+                    </tr>
+                </thead>
+                <tbody class="serif-title text-xs">
+                    <tr class="luxury-shadow">
+                        <td>Origen del Activo</td>
+                        <td data-es="Tercerizada (Bóvedas)" data-en="Outsourced (Vaults)">Tercerizada (Bóvedas)</td>
+                        <td class="font-bold gold-gradient-text" data-es="Titularidad Minera Directa" data-en="Direct Mining Ownership">Titular Minero Directo</td>
+                    </tr>
+                    <tr class="luxury-shadow">
+                        <td>Auditoría y Prueba</td>
+                        <td data-es="Manual / Mensual" data-en="Manual / Monthly">Manual / Mensual</td>
+                        <td class="font-bold gold-gradient-text" data-es="IoT + AI en Tiempo Real" data-en="Real-Time IoT + AI">IoT + AI en Tiempo Real</td>
+                    </tr>
+                    <tr class="luxury-shadow">
+                        <td>Modelo de Retorno</td>
+                        <td data-es="Solo apreciación del Oro" data-en="Gold appreciation only">Solo apreciación del Oro</td>
+                        <td class="font-bold gold-gradient-text" data-es="Real Yield + Dividendos STO" data-en="Real Yield + STO Dividends">Real Yield + Dividendos STO</td>
+                    </tr>
+                    <tr class="luxury-shadow">
+                        <td>Inversión en Compañía</td>
+                        <td data-es="No Disponible" data-en="Not Available">No Disponible</td>
+                        <td class="font-bold gold-gradient-text" data-es="Fase II: Gloria Token (GLO)" data-en="Phase II: Gloria Token (GLO)">Fase II: Gloria Token (GLO)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- INSTITUTIONAL ROADMAP (9 Phases) -->
+    <section id="roadmap" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-normal serif-title mb-32 text-center text-gray-900" data-es="Ruta de Ejecución" data-en="Execution Roadmap">Ruta de Ejecución</h2>
+            <div class="relative">
+                <div class="roadmap-line hidden lg:block"></div>
+                
+                <div class="space-y-32">
+                    <!-- Phase 1 -->
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow border-l-2 border-gold-primary">
+                            <span class="roadmap-phase-num">PHASE 01</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Estructuración y Minas" data-en="Structuring & Mines">Estructuración y Minas</h4>
+                            <p class="text-xs text-gray-400" data-es="Consolidación de las 2 minas propias iniciales y ensamblaje del equipo de CGOLD." data-en="Consolidation of the 2 initial owned mines and CGOLD team assembly.">Consolidación de las 2 minas propias iniciales y ensamblaje del equipo de CGOLD.</p>
+                        </div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 02</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Marco Legal El Salvador" data-en="Legal Framework El Salvador">Marco Legal El Salvador</h4>
+                            <p class="text-xs text-gray-400" data-es="Obtención de licencia PSAD ante la CNAD y estructuración del fideicomiso." data-en="Obtaining PSAD license before CNAD and trust structuring.">Obtención de licencia PSAD ante la CNAD y estructuración del fideicomiso.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 03</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Whitepaper 2.0" data-en="Whitepaper 2.0">Whitepaper 2.0</h4>
+                            <p class="text-xs text-gray-400" data-es="Emisión del modelo económico CGX y planos de la arquitectura institucional." data-en="CGX economic model issuance and institutional architecture blueprints.">Emisión del modelo económico CGX y planos de la arquitectura institucional.</p>
+                        </div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 04</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Desarrollo Smart Contracts" data-en="Smart Contract Development">Desarrollo Smart Contracts</h4>
+                            <p class="text-xs text-gray-400" data-es="Despliegue de contratos auditados para emisión y gobernanza del ecosistema." data-en="Deployment of audited contracts for emission and ecosystem governance.">Despliegue de contratos auditados para emisión y gobernanza del ecosistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 05</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Oráculo Oro & IoT" data-en="Gold Oracle & IoT">Oráculo Oro & IoT</h4>
+                            <p class="text-xs text-gray-400" data-es="Conexión con precios LBMA y telemetría en tiempo real desde minas propias." data-en="Connection with LBMA prices and real-time telemetry from owned mines.">Conexión con precios LBMA y telemetría en tiempo real desde minas propias.</p>
+                        </div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 06</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Web DApp & DEX" data-en="Web DApp & DEX">Web DApp & DEX</h4>
+                            <p class="text-xs text-gray-400" data-es="Interfaz de intercambio para early adopters con rampas Fiat regionales." data-en="Exchange interface for early adopters with regional Fiat ramps.">Interfaz de intercambio para early adopters con rampas Fiat regionales.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 07</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Auditoría Deloitte" data-en="Deloitte Audit">Auditoría Deloitte</h4>
+                            <p class="text-xs text-gray-400" data-es="Validación de Prueba de Reservas (PoR) y certificación de seguridad bancaria." data-en="Proof of Reserves (PoR) validation and banking security certification.">Validación de Prueba de Reservas (PoR) y certificación de seguridad bancaria.</p>
+                        </div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                        <div class="lg:w-[42%] glass-card p-10 luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 08</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Lanzamiento Global" data-en="Global Launch">Lanzamiento Global</h4>
+                            <p class="text-xs text-gray-400" data-es="Emisión oficial de CGOLD e inicio de operaciones institucionales." data-en="Official CGOLD emission and start of institutional operations.">Emisión oficial de CGOLD e inicio de operaciones institucionales.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative lg:flex items-center justify-between">
+                        <div class="roadmap-dot hidden lg:block"></div>
+                        <div class="lg:w-[42%] glass-card p-10 border-gold-primary luxury-shadow">
+                            <span class="roadmap-phase-num">PHASE 09</span>
+                            <h4 class="text-xl serif-title mt-2 mb-4" data-es="Listing Tier-1" data-en="Tier-1 Listing">Listing Tier-1</h4>
+                            <p class="text-xs text-gray-400" data-es="Ejecución de protocolos para Binance, OKX, Bitfinex y Kraken." data-en="Protocol execution for Binance, OKX, Bitfinex, and Kraken.">Ejecución de protocolos para Binance, OKX, Bitfinex y Kraken.</p>
+                        </div>
+                        <div class="hidden lg:block lg:w-[42%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLORIA TOKEN (GLO) - EXCLUSIVE SECTION -->
+    <section id="gloria" class="py-32 px-6 gloria-section">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="gloria-seal">
+                <i class="fa-solid fa-crown text-5xl gold-gradient-text"></i>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-normal serif-title mb-8">
+                Gloria <span class="gold-gradient-text">Token (GLO)</span>
+            </h2>
+            <span class="text-gold-primary font-bold tracking-[0.5em] uppercase text-[12px] mb-12 block" data-es="Fase II: Tokenización de la Compañía Minera" data-en="Phase II: Mining Company Tokenization">Fase II: Tokenización de la Compañía Minera</span>
+            
+            <p class="text-xl text-gray-400 font-light leading-relaxed mb-16 max-w-3xl mx-auto" data-es="Gloria Token es el activo de mayor jerarquía del ecosistema. Un Security Token (STO) amarrado directamente a las acciones de la compañía minera, permitiendo a los inversores participar en la rentabilidad de la obtención física de oro proyectada a 10 años." data-en="Gloria Token is the ecosystem's highest hierarchy asset. A Security Token (STO) tied directly to mining company shares, allowing investors to participate in the profitability of physical gold production projected over 10 years.">
+                Gloria Token es el activo de mayor jerarquía del ecosistema. Un Security Token (STO) amarrado directamente a las acciones de la compañía minera, permitiendo a los inversores participar en la rentabilidad de la obtención física de oro proyectada a 10 años.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-12 text-left">
+                <div class="p-10 border border-white/10 bg-white/5 rounded-xl luxury-shadow">
+                    <h5 class="serif-title text-gold-primary mb-6" data-es="Plusvalía Accionaria" data-en="Equity Appreciation">Plusvalía Accionaria</h5>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-es="Invierta directamente en el capital de la titular minera propietaria de las 15 minas. El token captura el valor total del crecimiento corporativo y la expansión operativa proyectada." data-en="Invest directly in the equity of the mining title holder owning the 15 mines. The token captures the full value of corporate growth and projected operational expansion.">Invierta directamente en el capital de la titular minera propietaria de las 15 minas. El token captura el valor total del crecimiento corporativo y la expansión operativa proyectada.</p>
+                </div>
+                <div class="p-10 border border-white/10 bg-white/5 rounded-xl luxury-shadow">
+                    <h5 class="serif-title text-gold-primary mb-6" data-es="Obtención Física 10 Años" data-en="10-Year Gold Yield">Obtención Física 10 Años</h5>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-es="Derechos sobre el flujo de caja derivado de la producción real de mineral. Un activo de renta variable respaldado por la extracción de oro garantizada por una década." data-en="Rights to the cash flow derived from real mineral production. An equity asset backed by gold extraction guaranteed for a decade.">Derechos sobre el flujo de caja derivado de la producción real de mineral. Un activo de renta variable respaldado por la extracción de oro garantizada por una década.</p>
+                </div>
+            </div>
+            
+            <!-- Expansion Metrics -->
+            <div class="mt-20 flex flex-wrap justify-center gap-16 border-t border-white/10 pt-12">
+                <div class="text-center">
+                    <span class="block text-3xl serif-title gold-gradient-text">10Y</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-es="Yield Proyectado" data-en="Projected Yield">Yield Proyectado</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-3xl serif-title gold-gradient-text">+13</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold" data-es="Minas en Adquisición" data-en="Mines in Acquisition">Minas en Adquisición</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-3xl serif-title gold-gradient-text">GLO</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Security Token (STO)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto text-center mb-24">
+            <span class="text-gold-primary text-[10px] font-bold tracking-widest uppercase mb-4 block">Leadership</span>
+            <h2 class="text-5xl font-normal serif-title text-gray-900" data-es="Expertise Global" data-en="Global Expertise">Expertise Global</h2>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <!-- Camilo Romero -->
+            <div class="text-center group">
+                <div class="w-40 h-40 bg-gray-50 rounded-full mx-auto mb-8 flex items-center justify-center border border-gray-100 group-hover:border-gold-primary transition-all overflow-hidden relative luxury-shadow">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQF9eTSy1tM3-Q/profile-displayphoto-crop_800_800/B4EZfXi62rGcAI-/0/1751667949450?e=1778716800&v=beta&t=ayy-FzdA7-9xTJwKgH1oDpmguUT4giJDaohSJOECRio" alt="Camilo Romero" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <h4 class="text-lg serif-title mb-1 text-gray-900">Camilo Romero</h4>
+                <p class="text-[9px] text-gold-primary tracking-[0.2em] font-bold mb-4 uppercase">Project Leader & BD</p>
+                <p class="text-[10px] text-gray-400 font-light px-2 leading-relaxed" data-es="+15 años liderando expansión regional. Experto en tokenización RWA y conexión institucional C-Level." data-en="+15 years leading regional expansion. Expert in RWA tokenization and C-Level institutional connection.">+15 años liderando expansión regional. Experto en tokenización RWA y conexión institucional C-Level.</p>
+            </div>
+            <!-- Fidgerald Castaño -->
+            <div class="text-center group">
+                <div class="w-40 h-40 bg-gray-50 rounded-full mx-auto mb-8 flex items-center justify-center border border-gray-100 group-hover:border-gold-primary transition-all overflow-hidden relative luxury-shadow">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQHVlYU59B3-_Q/profile-displayphoto-crop_800_800/B4EZiHkOh7HIAI-/0/1754621079366?e=1778716800&v=beta&t=SHoON80TYpKKbCUz9pu_t4osd9x2KIIO7rphtNNProk" alt="Fidgerald Castaño" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <h4 class="text-lg serif-title mb-1 text-gray-900">Fidgerald Castaño</h4>
+                <p class="text-[9px] text-gold-primary tracking-[0.2em] font-bold mb-4 uppercase" data-es="Director Tech & Blockchain" data-en="Tech & Blockchain Director">Director Tech & Blockchain</p>
+                <p class="text-[10px] text-gray-400 font-light px-2 leading-relaxed" data-es="+8 años en blockchain y fintech. Desarrollador de algoritmos y soluciones innovadoras desde 2017." data-en="+8 years in blockchain and fintech. Developer of algorithms and innovative solutions since 2017.">+8 años en blockchain y fintech. Desarrollador de algoritmos y soluciones innovadoras desde 2017.</p>
+            </div>
+            <!-- Jose Manuel Souto -->
+            <div class="text-center group">
+                <div class="w-40 h-40 bg-gray-50 rounded-full mx-auto mb-8 flex items-center justify-center border border-gray-100 group-hover:border-gold-primary transition-all overflow-hidden relative luxury-shadow">
+                    <img src="https://media.licdn.com/dms/image/v2/D4E03AQFltTSsQB8Z0g/profile-displayphoto-shrink_800_800/B4EZVIxnPnGgAg-/0/1740682721757?e=1778716800&v=beta&t=mmoPJ2FvgHALsQR2POiRjH1pCSAPuVe1RMMMfUMSK_E" alt="Jose Manuel Souto" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <h4 class="text-lg serif-title mb-1 text-gray-900">Jose Manuel Souto</h4>
+                <p class="text-[9px] text-gold-primary tracking-[0.2em] font-bold mb-4 uppercase">CCO & Legal Strategy</p>
+                <p class="text-[10px] text-gray-400 font-light px-2 leading-relaxed" data-es="+15 años en el sector minero colombiano garantizando trazabilidad y defensa institucional." data-en="+15 years in the mining sector ensuring traceability and institutional defense.">+15 años en el sector minero colombiano garantizando trazabilidad y defensa institucional.</p>
+            </div>
+            <!-- Philippe Boland -->
+            <div class="text-center group">
+                <div class="w-40 h-40 bg-gray-50 rounded-full mx-auto mb-8 flex items-center justify-center border border-gray-100 group-hover:border-gold-primary transition-all overflow-hidden relative luxury-shadow">
+                    <img src="https://media.licdn.com/dms/image/v2/C4D03AQGnvZlIJdJ0vA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1644604335624?e=1778716800&v=beta&t=VXZNFRToTiTYqBE5JhFjyOjNqSZ_LBUfVlPjWZvhCJw" alt="Philippe Boland" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <h4 class="text-lg serif-title mb-1 text-gray-900">Philippe Boland</h4>
+                <p class="text-[9px] text-gold-primary tracking-[0.2em] font-bold mb-4 uppercase">Tech Strategy & Hubs</p>
+                <p class="text-[10px] text-gray-400 font-light px-2 leading-relaxed" data-es="Promotor French Tech Hub. Experto en Blockchain e IA para transferencia de conocimiento global." data-en="French Tech Hub promoter. Expert in Blockchain and AI for global knowledge transfer.">Promotor French Tech Hub. Experto en Blockchain e IA para transferencia de conocimiento global.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 bg-[#0A0A0A] border-t border-gray-900">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-white gap-8 text-[10px] tracking-widest uppercase font-bold">
+            <div>
+                <span class="text-3xl gold-gradient-text serif-title italic">CGOLD</span>
+                <p class="text-gray-600 mt-2">The Sovereign Wealth Infrastructure</p>
+            </div>
+            <div class="flex gap-12 text-gray-500">
+                <div class="text-center md:text-right"><p class="text-gold-primary mb-2">San Salvador</p><p>Jurisdicción LEAD</p></div>
+                <div class="text-center md:text-right"><p class="text-gold-primary mb-2">Bogotá</p><p>Regional Operations</p></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'es';
+        const langToggleBtn = document.getElementById('langToggle');
+        function toggleLang() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.querySelectorAll('[data-es]').forEach(el => {
+                el.innerHTML = currentLang === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-en');
+            });
+            langToggleBtn.innerText = currentLang === 'es' ? 'EN / ES' : 'ES / EN';
+        }
+        langToggleBtn.addEventListener('click', toggleLang);
+    </script>
+</body>
+</html>
+
